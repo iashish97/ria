@@ -1,0 +1,5 @@
+{"C1_cyber_resilience": ["P01", "P04"],
+ "C2_data_protection": ["P02", "P03"],
+ "C3_aml_cft": ["P05", "P03"],
+ "C4_outsourcing": ["P06", "P07"],
+ "C5_consumer_protection": ["P08"]}

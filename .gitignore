@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+backend/data/runs/*.json
+*.log
+.DS_Store
+.idea/
+.vscode/

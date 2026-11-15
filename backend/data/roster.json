@@ -1,0 +1,10 @@
+[
+ {"name":"Aarav Mehta","role":"Chief Information Security Officer","email":"aarav.mehta@example.com","policies":["P01","P04"]},
+ {"name":"Nisha Rao","role":"Data Protection Officer","email":"nisha.rao@example.com","policies":["P02"]},
+ {"name":"Kabir Sethi","role":"Head of Records & Legal","email":"kabir.sethi@example.com","policies":["P03"]},
+ {"name":"Meera Iyer","role":"Money Laundering Reporting Officer","email":"meera.iyer@example.com","policies":["P05"]},
+ {"name":"Rohan Das","role":"Head of Procurement & Vendor Risk","email":"rohan.das@example.com","policies":["P06"]},
+ {"name":"Tara Nair","role":"Business Continuity Manager","email":"tara.nair@example.com","policies":["P07"]},
+ {"name":"Vikram Joshi","role":"Head of Customer Experience","email":"vikram.joshi@example.com","policies":["P08"]},
+ {"name":"Anjali Kapoor","role":"Chief Compliance Officer","email":"anjali.kapoor@example.com","policies":[],"default":true}
+]

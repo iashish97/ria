@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regulatory Change Impact Analyser</title>
+<style>
+:root{--bg:#04202e;--bg2:#073247;--card:rgba(10,58,80,.72);--line:rgba(94,234,212,.16);--tx:#e6f7fb;--mut:#8fb8c4;--ac:#2dd4bf;--ac2:#38bdf8;--warn:#fbbf24;--bad:#fb7185;--ok:#4ade80}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--tx);min-height:100vh;
+background:linear-gradient(rgba(45,212,191,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,191,.07) 1px,transparent 1px),radial-gradient(1200px 600px at 80% -10%,#0b5d7a 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));background-size:40px 40px,40px 40px,auto,auto;background-attachment:fixed}
+header{padding:22px 32px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0;letter-spacing:.2px}h1 span{color:var(--ac)}.sub{color:var(--mut);font-size:13px}
+.badge{margin-left:auto;padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--ac);background:rgba(4,32,46,.6)}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:380px 1fr;gap:20px}
+@media(max-width:960px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;backdrop-filter:blur(6px)}
+h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--ac2)}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#03202d;border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:9px 11px;font:inherit}
+textarea{height:230px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--ac2)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:#06374b;color:var(--tx);border-radius:9px;padding:9px 14px;font:inherit;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--ac)}button.primary{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#012;font-weight:600;border:0;flex:1}
+button:disabled{opacity:.5;cursor:wait}
+.tabs{display:flex;gap:6px;margin-bottom:16px}.tab{padding:8px 16px;border-radius:9px;cursor:pointer;color:var(--mut);border:1px solid transparent}.tab.on{color:var(--tx);background:var(--card);border-color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat b{display:block;font-size:28px;color:var(--ac)}.stat span{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid rgba(94,234,212,.08);vertical-align:top}.wrap{overflow-x:auto}
+.pid{display:inline-block;background:rgba(45,212,191,.15);color:var(--ac);padding:1px 8px;border-radius:6px;font-weight:600;font-size:12px}
+.tag{padding:2px 8px;border-radius:99px;font-size:11px}.tag.bad{background:rgba(251,113,133,.18);color:var(--bad)}.tag.ok{background:rgba(74,222,128,.15);color:var(--ok)}
+.ob{padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.ob i{color:var(--ac2);font-style:normal;font-weight:600;margin-right:6px}.due{color:var(--warn);font-size:12px}
+.ev{font:12px ui-monospace,Consolas,monospace;padding:4px 0;color:var(--mut)}.ev b{color:var(--ac2)}.ev.warn{color:var(--warn)}.ev.error{color:var(--bad)}
+.empty{color:var(--mut);text-align:center;padding:40px}.err{background:rgba(251,113,133,.15);border:1px solid var(--bad);padding:10px;border-radius:9px;margin-top:10px;display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.arch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut)}.arch span{padding:3px 9px;border:1px solid var(--line);border-radius:7px;color:var(--tx)}
+</style></head><body>
+<header><div><h1>Regulatory Change <span>Impact Analyser</span></h1><div class="sub">Multi-agent system: circular in &rarr; affected policies, owners &amp; deadlines out</div></div><div class="badge" id="mode">connecting...</div></header>
+<main>
+<section>
+ <div class="card"><h2>1 &middot; Circular</h2>
+  <label>Load a sample</label><select id="sample"><option value="">— choose sample circular —</option></select>
+  <label>Title</label><input id="title" placeholder="e.g. Circular No. 21/2027">
+  <label>Circular text <span style="float:right"><a href="#" id="pick" style="color:var(--ac2)">upload .txt / .pdf</a></span></label>
+  <textarea id="text" placeholder="Paste the regulation circular here..."></textarea><input type="file" id="file" accept=".txt,.pdf" hidden>
+  <div class="row"><button class="primary" id="go">Analyse impact</button><button id="clear">Clear</button></div>
+  <div class="err" id="err"></div></div>
+ <div class="card" style="margin-top:16px"><h2>Agent pipeline</h2><div class="arch"><span>Summariser</span>&rarr;<span>Retrieval (RAG)</span>&rarr;<b>fan-out</b>&rarr;<span>Mapper</span><span>Conflict</span><span>Assigner</span>&rarr;<b>fan-in</b>&rarr;<span>Manager</span></div></div>
+</section>
+<section>
+ <div class="tabs"><div class="tab on" data-t="res">Impact register</div><div class="tab" data-t="eval">Evaluation</div></div>
+ <div id="res"><div class="card empty">Pick a sample or paste a circular, then press <b>Analyse impact</b>.</div></div>
+ <div id="eval" hidden><div class="card"><h2>Precision &amp; recall on 5 circulars</h2><button id="runEval">Run evaluation</button><div id="evalOut" style="margin-top:14px"></div></div></div>
+</section></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok){let m=r.statusText;try{m=(await r.json()).detail||m}catch{}throw new Error(m)}return r.json()};
+const err=m=>{const e=$("#err");e.textContent=m;e.style.display=m?"block":"none"};
+(async()=>{try{const h=await api("/api/health");$("#mode").textContent=h.mode+" · "+h.policies+" policies"}catch{$("#mode").textContent="backend offline"}
+ try{(await api("/api/samples")).forEach(s=>$("#sample").add(new Option(s.id.replace(/_/g," "),s.id)))}catch{}})();
+$("#sample").onchange=async e=>{if(!e.target.value)return;const s=await api("/api/samples/"+e.target.value);$("#text").value=s.text;$("#title").value=s.title};
+$("#clear").onclick=()=>{$("#text").value="";$("#title").value="";$("#sample").value="";err("")};
+$("#pick").onclick=e=>{e.preventDefault();$("#file").click()};
+$("#file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append("file",f);try{err("");const r=await api("/api/upload",{method:"POST",body:fd});$("#text").value=r.text;$("#title").value=r.title}catch(x){err(x.message)}};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));$("#res").hidden=t.dataset.t!=="res";$("#eval").hidden=t.dataset.t!=="eval"});
+$("#go").onclick=async()=>{const b=$("#go");err("");b.disabled=true;b.textContent="Agents working...";
+ try{const r=await api("/api/analyse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:$("#text").value,title:$("#title").value||"Untitled circular"})});render(r)}catch(x){err(x.message)}
+ b.disabled=false;b.textContent="Analyse impact"};
+const RC={High:"var(--bad)",Medium:"var(--warn)",Low:"var(--ok)"};
+function rev(id,e){const st=e.review||"open",b=(d,l)=>`<button style="padding:3px 8px;font-size:12px;${st===d?'border-color:var(--ac);color:var(--ac)':''}" onclick="setRev('${id}','${e.policy_id}','${e.obligation_id}','${d}')">${l}</button>`;return b("approved","&#10003; Approve")+" "+b("rejected","&#10005; Reject")}
+async function setRev(id,p,o,d){try{render(await api(`/api/runs/${id}/review`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({policy_id:p,obligation_id:o,decision:d})}))}catch(x){err(x.message)}}
+function extra(s){const pol=(s.policies||[]).map(p=>`<span class="tag" style="border:1px solid ${RC[p.risk]};color:${RC[p.risk]};margin:0 6px 6px 0;display:inline-block">${esc(p.policy_id)} · ${p.risk} risk (${p.risk_score})</span>`).join("");
+ const gaps=(s.gaps||[]).map(o=>`<div class="ob"><i>${o.id}</i>${esc(o.text)}</div>`).join("");
+ return `<div class="grid2"><div class="card"><h2>Risk-ranked policies</h2>${pol||"—"}<div class="sub" style="margin-top:6px">Score = changes + conflicts + deadline pressure.${s.reviewer_precision!=null?" Reviewer-confirmed precision: <b>"+s.reviewer_precision+"</b>":""}</div></div><div class="card"><h2>Policy gaps (no policy covers these)</h2>${gaps||'<span class="tag ok">no gaps — every obligation maps to a policy</span>'}</div></div>`}
+function render(r){const s=r.summary||{},rows=r.entries||[];
+ const byPol={};rows.forEach(e=>(byPol[e.policy_id]??=[]).push(e));
+ const table=rows.length?`<div class="wrap"><table><tr><th>Policy</th><th>Required change</th><th>Owner</th><th>Deadline</th><th>Conflict</th><th>Review</th></tr>${
+  rows.map(e=>`<tr><td><span class="pid">${esc(e.policy_id)}</span>${e.verified?' <span title="Verified by Verifier agent" style="color:var(--ok)">&#10003;</span>':""}<br>${esc(e.policy_title)}<br><small style="color:var(--mut)">${esc(e.section)}</small></td><td><small style="color:var(--ac2)">${esc(e.obligation_id)}</small> ${esc(e.required_change)}</td><td>${esc(e.owner)}<br><small style="color:var(--mut)">${esc(e.owner_role)}</small></td><td><b>${esc(e.deadline)}</b><br><small class="due">reg. due ${esc(e.regulatory_due||"n/a")}</small></td><td>${e.conflict?`<span class="tag bad">CONFLICT</span><br><small>${esc(e.conflict_detail)}</small>`:'<span class="tag ok">none</span>'}</td><td>${rev(r.id,e)}</td></tr>`).join("")}</table></div>`:'<div class="empty">No internal policies are affected.</div>';
+ $("#res").innerHTML=`<div class="stats"><div class="card stat"><b>${s.obligations??0}</b><span>Obligations found</span></div><div class="card stat"><b>${s.affected_count??0}</b><span>Policies affected</span></div><div class="card stat"><b>${s.rows??0}</b><span>Required changes</span></div><div class="card stat"><b style="color:${s.conflicts?'var(--bad)':'var(--ok)'}">${s.conflicts??0}</b><span>Conflicts flagged</span></div></div>
+ <div class="card"><h2>Impact register — ${esc(r.title)}</h2>${table}<div class="row"><a class="btn" href="/api/runs/${r.id}/export?format=csv">Export CSV (compliance template)</a><a class="btn" href="/api/runs/${r.id}/export?format=json">Export audit log (JSON)</a></div></div>
+ ${extra(s)}<div class="grid2"><div class="card"><h2>Extracted obligations</h2>${(r.obligations||[]).map(o=>`<div class="ob"><i>${o.id}</i>${esc(o.text)}<br><span class="due">due ${esc(o.due||"not stated")}</span></div>`).join("")||'<div class="empty">None</div>'}</div>
+ <div class="card"><h2>Agent trace</h2>${(r.events||[]).map(e=>`<div class="ev ${e.status}">${e.t} <b>${esc(e.agent)}</b> ${esc(e.msg)}</div>`).join("")}</div></div>`}
+$("#runEval").onclick=async()=>{const b=$("#runEval");b.disabled=true;b.textContent="Running 5 circulars...";
+ try{const d=await api("/api/evaluate");$("#evalOut").innerHTML=`<div class="stats"><div class="card stat"><b>${d.micro_precision}</b><span>Micro precision</span></div><div class="card stat"><b>${d.micro_recall}</b><span>Micro recall</span></div><div class="card stat"><b>${d.f1}</b><span>F1</span></div><div class="card stat"><b>${d.macro_precision}/${d.macro_recall}</b><span>Macro P / R</span></div></div><div class="wrap"><table><tr><th>Circular</th><th>Expected</th><th>Predicted</th><th>P</th><th>R</th><th>Errors</th></tr>${d.per_circular.map(p=>`<tr><td>${esc(p.circular)}</td><td>${p.expected.join(", ")}</td><td>${p.predicted.join(", ")}</td><td>${p.precision}</td><td>${p.recall}</td><td>${p.false_positives.length?'<span class="tag bad">FP '+p.false_positives.join(",")+'</span> ':""}${p.missed.length?'<span class="tag bad">missed '+p.missed.join(",")+'</span>':""}</td></tr>`).join("")}</table></div>`}catch(x){$("#evalOut").textContent=x.message}
+ b.disabled=false;b.textContent="Run evaluation"};
+</script></body></html>

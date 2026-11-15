@@ -1,0 +1,3 @@
+Regulator Circular No. 05/2027 on Personal Data Protection
+Date: 10 February 2027
+Entities must obtain explicit consent before collecting personal data and provide a clear privacy notice. Requests from individuals to access or erase personal data shall be resolved within 15 days. Personal data must be deleted once the purpose of collection has been served, and consent records must be retained for 8 years. Cross-border transfer of personal data is permitted only to jurisdictions notified by the regulator. Compliance is required by 30 June 2027.

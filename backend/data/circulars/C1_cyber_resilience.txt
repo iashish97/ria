@@ -1,0 +1,3 @@
+Regulator Circular No. 21/2027 on Cyber Resilience Framework
+Date: 4 January 2027
+All regulated entities shall implement multi-factor authentication for all privileged and remote access to systems. Entities must report critical cyber incidents to the regulator within 6 hours of detection. Customer data shall be encrypted at rest and in transit using strong cryptographic standards. Security logs must be retained for 2 years and monitored continuously. The provisions come into force with effect from 1 April 2027.
