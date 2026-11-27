@@ -1,5 +1,13 @@
 # Regulatory Change Impact Analyser (multi-agent, Groq + Semantic Kernel)
 
+When a circular arrives, three questions follow:
+
+What exactly is now required? (the obligations)
+Which of our policies must change? (the impact)
+Who fixes each one, and by when? (accountability)
+
+
+
 Reads a regulation circular and outputs **affected policies, required change, owner, deadline** (plus conflicts and an audit log).
 
 ## Run
@@ -28,3 +36,15 @@ Micro precision 0.90, recall 1.00 (one false positive: P03 on C1). Re-run with a
 
 ## New in v2
 Verifier agent, policy-gap detection, per-policy risk score, approve/reject review workflow, hash-chained audit log, Groq throttling/retry. Full explanation and comparison with existing tools: `docs/HOW_IT_WORKS.md`.
+
+
+## use of cosine formula
+using score= q.c / |q|x|c|
+for using the referance of correctness and deviatation of the given new circular
+
+## to open use command 
+cd backend
+install req // python -m pip install --only-binary=:all: fastapi uvicorn python-multipart pypdf openai
+
+python -m uvicorn app.main:app --port 8000
+

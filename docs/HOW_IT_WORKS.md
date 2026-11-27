@@ -38,7 +38,7 @@ Existing regulatory-change products (e.g. enterprise RegTech suites and GRC plat
 | Tamper-evident audit trail | Plain logs | No | Hash-chained trace + SHA-256 export |
 | Works without any LLM key | No | No | Offline mode |
 
-## 5. Limitations (be honest in your viva)
+## 5. Limitations 
 - TF-IDF retrieval is lexical; embeddings would catch synonyms. It is swappable in `rag.py`.
 - Offline mode is heuristic; relative deadlines assume the first date in the text is the issue date.
 - Scanned PDFs are not OCR'd; no authentication; policies are small markdown samples.
